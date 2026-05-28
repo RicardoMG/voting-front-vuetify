@@ -1,51 +1,57 @@
 <template>
-    <v-container class="d-flex align-center justify-center" style="min-height: 100vh">
-        <v-card class="w-100" style="max-width: 500px">
-            <v-card-title class="text-h5 text-center mb-6">
-                Crear Cuenta
-            </v-card-title>
+    <v-container class="fill-height d-flex flex-column justify-center" max-width="1100">
+        <div class="d-flex justify-center mb-4">
+            <v-card class="w-100" style="max-width: 500px">
+                <v-card-title class="text-h5 text-center mb-6">
+                    Crear Cuenta
+                </v-card-title>
 
-            <v-card-text>
-                <v-form @submit.prevent="handleRegister" ref="form">
-                    <!-- Campo Nombre -->
-                    <v-text-field v-model="formData.nombre" label="Nombre" placeholder="Tu nombre completo" type="text"
-                        outlined class="mb-4" :rules="rules.nombre" required />
+                <v-card-text>
+                    <v-form @submit.prevent="handleRegister" ref="form">
+                        <!-- Campo Nombre -->
+                        <v-text-field v-model="formData.nombre" label="Nombre" placeholder="Tu nombre completo"
+                            type="text" outlined class="mb-4" :rules="rules.nombre" required />
 
-                    <!-- Campo Alias (Username) -->
-                    <v-text-field v-model="formData.alias" label="Alias (Usuario)" placeholder="Tu nombre de usuario"
-                        type="text" outlined class="mb-4" :rules="rules.alias" required />
+                        <!-- Campo Alias (Username) -->
+                        <v-text-field v-model="formData.alias" label="Alias (Usuario)"
+                            placeholder="Tu nombre de usuario" type="text" outlined class="mb-4" :rules="rules.alias"
+                            required />
 
-                    <!-- Campo Contraseña -->
-                    <v-text-field v-model="formData.password" label="Contraseña" placeholder="Tu contraseña"
-                        :type="showPassword ? 'text' : 'password'" outlined class="mb-4" :rules="rules.password"
-                        required :append-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
-                        @click:append="showPassword = !showPassword" />
+                        <!-- Campo Contraseña -->
+                        <v-text-field v-model="formData.password" label="Contraseña" placeholder="Tu contraseña"
+                            :type="showPassword ? 'text' : 'password'" outlined class="mb-4" :rules="rules.password"
+                            required :append-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                            @click:append="showPassword = !showPassword" />
 
-                    <!-- Botón de Registro -->
-                    <v-btn type="submit" color="primary" class="w-100 mb-4" :loading="loading" :disabled="loading">
-                        Registrarse
-                    </v-btn>
+                        <!-- Botón de Registro -->
+                        <v-btn type="submit" color="primary" class="w-100 mb-4" :loading="loading" :disabled="loading">
+                            Registrarse
+                        </v-btn>
 
-                    <!-- Enlace a Login -->
-                    <div class="text-center">
-                        <span class="text-caption">¿Ya tienes cuenta?</span>
-                        <router-link to="/login" class="ms-2 text-decoration-none">
-                            Inicia sesión aquí
-                        </router-link>
-                    </div>
-                </v-form>
+                        <!-- Enlace a Login -->
+                        <div class="text-center">
+                            <span class="text-caption">¿Ya tienes cuenta?</span>
+                            <router-link to="/login" class="ms-2 text-decoration-none">
+                                Inicia sesión aquí
+                            </router-link>
+                        </div>
+                    </v-form>
 
-                <!-- Mensaje de error -->
-                <v-alert v-if="error" type="error" class="mt-4" closable @click:close="error = ''">
-                    {{ error }}
-                </v-alert>
+                    <!-- Mensaje de error -->
+                    <v-alert v-if="error" type="error" class="mt-4" closable @click:close="error = ''">
+                        {{ error }}
+                    </v-alert>
 
-                <!-- Mensaje de éxito -->
-                <v-alert v-if="success" type="success" class="mt-4" closable>
-                    ¡Registro exitoso! Redirigiendo...
-                </v-alert>
-            </v-card-text>
-        </v-card>
+                    <!-- Mensaje de éxito -->
+                    <v-alert v-if="success" type="success" class="mt-4" closable>
+                        ¡Registro exitoso! Redirigiendo...
+                    </v-alert>
+                </v-card-text>
+            </v-card>
+        </div>
+        <div>
+            <v-btn to="/" color="primary" class="mb-8"> ← Volver </v-btn>
+        </div>
     </v-container>
 </template>
 
