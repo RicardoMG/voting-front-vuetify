@@ -29,7 +29,7 @@
                     <!-- Enlace a Login -->
                     <div class="text-center">
                         <span class="text-caption">¿Ya tienes cuenta?</span>
-                        <router-link to="/" class="ms-2 text-decoration-none">
+                        <router-link to="/login" class="ms-2 text-decoration-none">
                             Inicia sesión aquí
                         </router-link>
                     </div>

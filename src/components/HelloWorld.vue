@@ -11,9 +11,8 @@
 
       <v-row class="mb-8">
         <v-col cols="12">
-          <v-card to="/registro" color="primary" variant="tonal" class="py-4 cursor-pointer">
-            <v-card-title>Registrarse</v-card-title>
-            <v-card-subtitle>Crea tu cuenta aquí</v-card-subtitle>
+          <v-card to="/login" color="primary" variant="tonal" class="py-4 cursor-pointer">
+            <v-card-title>Iniciar sesión</v-card-title>
           </v-card>
         </v-col>
         <v-col cols="12">
