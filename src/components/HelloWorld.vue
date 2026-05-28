@@ -1,14 +1,7 @@
 <template>
-  <v-container
-    class="fill-height d-flex flex-column justify-center"
-    max-width="1100"
-  >
+  <v-container class="fill-height d-flex flex-column justify-center" max-width="1100">
     <div>
-      <v-img
-        class="mb-4 font-weight-bold"
-        height="150"
-        src="@/assets/logo.png"
-      />
+      <v-img class="mb-4 font-weight-bold" height="150" src="@/assets/logo.png" />
 
       <div>
         <p>
@@ -17,6 +10,7 @@
       </div>
 
       <v-btn to="/contacto" color="primary"> Ir a Contacto </v-btn>
+      <v-btn to="/registro" color="primary"> Ir a Registro </v-btn>
 
       <div class="mb-8 text-center">
         <div class="text-body-medium font-weight-light mb-n1">Welcome to</div>
@@ -25,20 +19,10 @@
 
       <v-row>
         <v-col cols="12">
-          <v-card
-            class="py-4"
-            color="surface-variant"
-            image="https://cdn.vuetifyjs.com/docs/images/one/create/feature.png"
-            rounded="lg"
-            variant="tonal"
-          >
+          <v-card class="py-4" color="surface-variant"
+            image="https://cdn.vuetifyjs.com/docs/images/one/create/feature.png" rounded="lg" variant="tonal">
             <template #prepend>
-              <v-avatar
-                class="ml-2 mr-4"
-                icon="mdi-rocket-launch-outline"
-                size="60"
-                variant="tonal"
-              />
+              <v-avatar class="ml-2 mr-4" icon="mdi-rocket-launch-outline" size="60" variant="tonal" />
             </template>
 
             <template #image>
@@ -46,9 +30,7 @@
             </template>
 
             <template #title>
-              <div
-                class="my-title my-uppercase text-headline-medium font-weight-bold"
-              >
+              <div class="my-title my-uppercase text-headline-medium font-weight-bold">
                 Get started
               </div>
             </template>
@@ -56,7 +38,9 @@
             <template #subtitle>
               <div class="text-body-large">
                 Change this page by updating
-                <v-kbd>{{ `<HelloWorld />` }}</v-kbd> in
+                <v-kbd>{{ `
+                  <HelloWorld />` }}
+                </v-kbd> in
                 <v-kbd>components/HelloWorld.vue</v-kbd>.
               </div>
             </template>
@@ -64,25 +48,11 @@
         </v-col>
 
         <v-col v-for="link in links" :key="link.href" cols="12">
-          <v-card
-            append-icon="mdi-open-in-new"
-            class="py-4"
-            color="surface-variant"
-            :href="link.href"
-            rel="noopener noreferrer"
-            rounded="lg"
-            :subtitle="link.subtitle"
-            target="_blank"
-            :title="link.title"
-            variant="tonal"
-          >
+          <v-card append-icon="mdi-open-in-new" class="py-4" color="surface-variant" :href="link.href"
+            rel="noopener noreferrer" rounded="lg" :subtitle="link.subtitle" target="_blank" :title="link.title"
+            variant="tonal">
             <template #prepend>
-              <v-avatar
-                class="ml-2 mr-4"
-                :icon="link.icon"
-                size="60"
-                variant="tonal"
-              />
+              <v-avatar class="ml-2 mr-4" :icon="link.icon" size="60" variant="tonal" />
             </template>
           </v-card>
         </v-col>

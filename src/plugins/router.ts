@@ -13,6 +13,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 // Layouts
 import HelloWorld from '@/components/HelloWorld.vue'
 import Contact from '@/pages/Contact.vue'
+import Register from '@/pages/Register.vue'
 
 const routes = [
   {
@@ -24,6 +25,11 @@ const routes = [
     path: '/contacto',
     name: 'Contact',
     component: Contact,
+  },
+  {
+    path: '/registro',
+    name: 'Register',
+    component: Register,
   },
 ]
 
