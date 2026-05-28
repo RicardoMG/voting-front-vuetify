@@ -12,13 +12,13 @@
       <v-row class="mb-8">
         <v-col cols="12">
           <v-card to="/registro" color="primary" variant="tonal" class="py-4 cursor-pointer">
-            <v-card-title>Ir a Registro</v-card-title>
+            <v-card-title>Registrarse</v-card-title>
             <v-card-subtitle>Crea tu cuenta aquí</v-card-subtitle>
           </v-card>
         </v-col>
         <v-col cols="12">
           <v-card to="/contacto" color="accent" variant="tonal" class="py-4 cursor-pointer">
-            <v-card-title>Ir a Contacto</v-card-title>
+            <v-card-title>Votar</v-card-title>
             <v-card-subtitle>Ponte en contacto con nosotros</v-card-subtitle>
           </v-card>
         </v-col>
