@@ -9,8 +9,20 @@
         </p>
       </div>
 
-      <v-btn to="/contacto" color="primary"> Ir a Contacto </v-btn>
-      <v-btn to="/registro" color="primary"> Ir a Registro </v-btn>
+      <v-row class="mb-8">
+        <v-col cols="12">
+          <v-card to="/registro" color="primary" variant="tonal" class="py-4 cursor-pointer">
+            <v-card-title>Ir a Registro</v-card-title>
+            <v-card-subtitle>Crea tu cuenta aquí</v-card-subtitle>
+          </v-card>
+        </v-col>
+        <v-col cols="12">
+          <v-card to="/contacto" color="accent" variant="tonal" class="py-4 cursor-pointer">
+            <v-card-title>Ir a Contacto</v-card-title>
+            <v-card-subtitle>Ponte en contacto con nosotros</v-card-subtitle>
+          </v-card>
+        </v-col>
+      </v-row>
 
       <div class="mb-8 text-center">
         <div class="text-body-medium font-weight-light mb-n1">Welcome to</div>
