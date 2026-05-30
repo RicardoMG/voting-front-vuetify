@@ -98,8 +98,8 @@ const handleRegister = async () => {
     error.value = ''
 
     try {
-        const response = await api.post('/register', {
-            nombre: formData.value.nombre,
+        const response = await api.post('/user', {
+            name: formData.value.nombre,
             alias: formData.value.alias,
             password: formData.value.password,
         })
