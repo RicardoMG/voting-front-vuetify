@@ -1,4 +1,3 @@
-// src/plugins/keycloak.ts
 import Keycloak from 'keycloak-js'
 
 const keycloak = new Keycloak({

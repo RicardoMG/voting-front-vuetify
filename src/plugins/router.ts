@@ -1,47 +1,25 @@
-/**
- * plugins/router.ts
- *
- * Vuetify Router plugin configuration
- */
-
-// Types
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '@/views/HomeView.vue'
+import CostumesView from '@/views/CostumesView.vue'
+import VoteView from '@/views/VoteView.vue'
+import keycloak from '@/plugins/keycloak'
 import type { App } from 'vue'
 
-// Composables
-import { createRouter, createWebHistory } from 'vue-router'
-
-// Layouts
-import HelloWorld from '@/components/HelloWorld.vue'
-import Contact from '@/pages/Contact.vue'
-import Register from '@/pages/Register.vue'
-import Login from '@/pages/Login.vue'
-
 const routes = [
-  {
-    path: '/',
-    name: 'Home',
-    component: HelloWorld,
-  },
-  {
-    path: '/contacto',
-    name: 'Contact',
-    component: Contact,
-  },
-  {
-    path: '/registro',
-    name: 'Register',
-    component: Register,
-  },
-  {
-    path: '/login',
-    name: 'Login',
-    component: Login,
-  }
+  { path: '/', name: 'home', component: HomeView },
+  { path: '/costumes', name: 'costumes', component: CostumesView, meta: { requiresAuth: true } },
+  { path: '/vote/:userId', name: 'vote', component: VoteView, meta: { requiresAuth: true } },
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes,
+})
+
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !keycloak.authenticated) {
+    return { name: 'home' }
+  }
 })
 
 export function registerRouter(app: App) {

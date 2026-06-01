@@ -1,19 +1,44 @@
 import { createApp } from 'vue'
-import { registerPlugins } from '@/plugins'
+import { createPinia } from 'pinia'
 import App from './App.vue'
-import 'unfonts.css'
-import keycloak from '@/plugins/keycloak'
+import { registerPlugins } from './plugins'
+import keycloak from './plugins/keycloak'
+import router from './plugins/router'
+import { useAuthStore } from './stores/auth'
+
+const mountApp = (authenticated: boolean) => {
+  const app = createApp(App)
+  const pinia = createPinia()
+
+  app.use(pinia)
+  registerPlugins(app)  // ← registra vuetify + router
+
+  const auth = useAuthStore(pinia)
+  auth.sync()
+
+  app.mount('#app')
+
+  console.log('authenticated:', authenticated)
+  console.log('token:', keycloak.token)
+
+  if (authenticated) {
+    router.replace({ name: 'costumes' })
+  }
+}
 
 keycloak
-  .init({ onLoad: 'check-sso', silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html' })
-  .then(() => {
-    const app = createApp(App)
-    registerPlugins(app)
-    app.mount('#app')
+  .init({
+    onLoad: 'check-sso',
+    checkLoginIframe: false,
+    pkceMethod: 'S256',
+    enableLogging: true,
+    scope: 'openid profile email',
   })
-  .catch(() => {
-    // Si Keycloak falla, monta la app igualmente para no bloquear al usuario
-    const app = createApp(App)
-    registerPlugins(app)
-    app.mount('#app')
+  .then((authenticated) => {
+    console.log('authenticated:', authenticated)
+    mountApp(authenticated)
+  })
+  .catch((err) => {
+    console.log('error:', err)
+    mountApp(false)
   })
