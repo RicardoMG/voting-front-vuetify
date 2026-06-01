@@ -1,23 +1,19 @@
-/**
- * main.ts
- *
- * Bootstraps Vuetify and other plugins then mounts the App`
- */
-
-// Composables
 import { createApp } from 'vue'
-
-// Plugins
 import { registerPlugins } from '@/plugins'
-
-// Components
 import App from './App.vue'
-
-// Styles
 import 'unfonts.css'
+import keycloak from '@/plugins/keycloak'
 
-const app = createApp(App)
-
-registerPlugins(app)
-
-app.mount('#app')
+keycloak
+  .init({ onLoad: 'check-sso', silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html' })
+  .then(() => {
+    const app = createApp(App)
+    registerPlugins(app)
+    app.mount('#app')
+  })
+  .catch(() => {
+    // Si Keycloak falla, monta la app igualmente para no bloquear al usuario
+    const app = createApp(App)
+    registerPlugins(app)
+    app.mount('#app')
+  })

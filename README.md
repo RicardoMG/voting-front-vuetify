@@ -73,3 +73,19 @@ This project uses Vuetify - an MIT licensed Open Source project. We are glad to 
 - Request enterprise support: https://support.vuetifyjs.com/
 - Sponsor on GitHub: https://github.com/sponsors/vuetifyjs
 - Support on Open Collective: https://opencollective.com/vuetify
+
+### Keycloak
+
+- url: 'http://robin-mac.local:30180',
+- realm: 'poll-app',
+- clientId: 'poll-frontend',
+
+### Endpoint lista de usuarios
+
+Lista de disfraces a votar
+
+- GET http://robin-mac.local:8080/costumes
+
+Upsert vote
+
+- POST http://robin-mac.local:8080/vote

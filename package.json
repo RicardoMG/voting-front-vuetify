@@ -14,6 +14,7 @@
     "@fontsource/roboto": "^5.2.10",
     "@mdi/font": "7.4.47",
     "axios": "^1.16.1",
+    "keycloak-js": "^21.1.2",
     "vue": "^3.5.30",
     "vue-router": "^5.1.0",
     "vuetify": "^4.0.2"
