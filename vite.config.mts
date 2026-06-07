@@ -36,10 +36,17 @@ export default defineConfig({
     },
     extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
   },
-  server: {
-    port: 3000,
-    host: true,
-    https: true,  // ← añade esto
-    allowedHosts: ['.local'],
+server: {
+  port: 3000,
+  host: true,
+  https: true,
+  allowedHosts: ['.local'],
+  proxy: {
+    '/api': {
+      target: 'http://robin-mac.local:8080',
+      changeOrigin: true,
+      rewrite: (path) => path.replace(/^\/api/, ''),
+    },
   },
+},
 })
