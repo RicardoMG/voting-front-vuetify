@@ -78,6 +78,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import api from '@/plugins/api'
+import { useCostumeStore } from '@/stores/costume'
 
 interface Costume {
     alias: string
@@ -139,13 +140,12 @@ const goBack = () => {
     router.push({ name: 'costumes' })
 }
 
+const costumeStore = useCostumeStore()
+
 onMounted(() => {
-    // Recupera el disfraz del state de navegación
-    const state = history.state as { costume?: Costume }
-    if (state?.costume) {
-        costume.value = state.costume
+    if (costumeStore.selected) {
+        costume.value = costumeStore.selected
     } else {
-        // Si no hay state (recarga de página), vuelve a la lista
         router.push({ name: 'costumes' })
     }
 })

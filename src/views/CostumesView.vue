@@ -57,6 +57,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/plugins/api'
 import { useAuthStore } from '@/stores/auth'
+import { useCostumeStore } from '@/stores/costume'
 
 interface Costume {
     alias: string
@@ -84,8 +85,11 @@ const fetchCostumes = async () => {
     }
 }
 
+const costumeStore = useCostumeStore()
+
 const goToVote = (costume: Costume) => {
-    router.push({ name: 'vote', params: { userId: costume.userId }, state: { costume } })
+    costumeStore.select(costume)
+    router.push({ name: 'vote', params: { userId: costume.userId } })
 }
 
 onMounted(fetchCostumes)
