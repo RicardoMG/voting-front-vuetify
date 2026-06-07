@@ -121,7 +121,7 @@ const submitVote = async () => {
 
     try {
         await api.post('/vote', {
-            userId: costume.value?.userId,
+            votedUserId: costume.value?.userId,
             originalidad: voteData.value.originalidad,
             dificultad: voteData.value.dificultad,
             valoracionPersonal: voteData.value.valoracionPersonal,

@@ -46,6 +46,11 @@ server: {
       target: 'http://robin-mac.local:8080',
       changeOrigin: true,
       rewrite: (path) => path.replace(/^\/api/, ''),
+      configure: (proxy) => {
+        proxy.on('proxyReq', (proxyReq, req) => {
+          console.log('Proxy request headers:', proxyReq.getHeaders())
+        })
+      }
     },
   },
 },

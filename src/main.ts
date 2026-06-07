@@ -26,6 +26,9 @@ const mountApp = (authenticated: boolean) => {
   }
 }
 
+// @ts-ignore
+window.keycloak = keycloak  // ← añade esto aquí
+
 keycloak
   .init({
     onLoad: 'check-sso',
