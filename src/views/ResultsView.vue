@@ -168,30 +168,32 @@ const error = ref('')
 const costumes = ref<Costume[]>([])
 const results = ref<Result[]>([])
 
+// Computadas para la sección de participación
 const voters = computed(() => costumes.value.filter(c => c.voted))
 const pending = computed(() => costumes.value.filter(c => !c.voted))
-const participationPercent = computed(() =>
-    costumes.value.length > 0 ? (voters.value.length / costumes.value.length) * 100 : 0
-)
-const sortedResults = computed(() =>
-    [...results.value].sort((a, b) => b.totalScore - a.totalScore)
-)
 
+const participationPercent = computed(() => {
+    if (costumes.value.length === 0) return 0
+    return (voters.value.length / costumes.value.length) * 100
+})
+
+// Computada para ordenar el ranking por la puntuación más alta
+const sortedResults = computed(() => {
+    return [...results.value].sort((a, b) => b.totalScore - a.totalScore)
+})
+
+// Función para llamar al backend de Java
 const fetchResults = async () => {
     loading.value = true
     error.value = ''
     try {
-        const [costumesRes, resultsRes] = await Promise.all([
-            api.get('/costumes'),
-            api.get('/results'),
-        ])
-        costumes.value = costumesRes.data
-        results.value = resultsRes.data.map((r: any) => ({
-            ...r,
-            totalScore: (r.originalidad + r.dificultad + r.valoracionPersonal) / 3,
-        }))
+        const response = await api.get('/results')
+        // Asignamos las propiedades del DTO de Java
+        costumes.value = response.data.costumes || []
+        results.value = response.data.results || []
     } catch (err: any) {
-        error.value = 'Error al cargar los resultados.'
+        console.error("Error capturado en la petición:", err)
+        error.value = 'Error al cargar los resultados. Intenta de nuevo.'
     } finally {
         loading.value = false
     }
@@ -199,6 +201,7 @@ const fetchResults = async () => {
 
 onMounted(fetchResults)
 </script>
+
 
 <style scoped>
 .section-label {
