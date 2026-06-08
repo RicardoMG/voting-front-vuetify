@@ -8,10 +8,20 @@
                     {{ costumes.length }} participantes
                 </p>
             </div>
-            <v-btn variant="text" color="error" @click="auth.logout()">
-                <v-icon start>mdi-logout</v-icon>
-                Salir
-            </v-btn>
+
+            <!-- Contenedor de acciones para alinear los botones -->
+            <div class="d-flex align-center" style="gap: 12px">
+                <!-- Botón de Administrador Añadido -->
+                <v-btn v-if="isAdmin" variant="outlined" color="primary" @click="router.push({ name: 'results' })">
+                    <v-icon start>mdi-chart-bar</v-icon>
+                    Resultados
+                </v-btn>
+
+                <v-btn variant="text" color="error" @click="auth.logout()">
+                    <v-icon start>mdi-logout</v-icon>
+                    Salir
+                </v-btn>
+            </div>
         </div>
 
         <!-- Loading -->
@@ -53,11 +63,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/plugins/api'
 import { useAuthStore } from '@/stores/auth'
 import { useCostumeStore } from '@/stores/costume'
+import keycloak from '@/plugins/keycloak'
+
+// Propiedad computada para verificar si es administrador
+const isAdmin = computed(() => {
+    const roles = keycloak.tokenParsed?.realm_access?.roles as string[] || []
+    return roles.includes('ADMIN')
+})
 
 interface Costume {
     alias: string
