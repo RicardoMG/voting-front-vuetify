@@ -1,4 +1,4 @@
-# poll-front-vuetify
+# voting-front-vuetify
 
 Scaffolded with Vuetify CLI.
 

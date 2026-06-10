@@ -2,7 +2,7 @@
     <v-container class="fill-height d-flex flex-column align-center justify-center" fluid>
         <div class="text-center mb-12">
             <div class="home-logo mb-6">🎭</div>
-            <h1 class="home-title mb-2">Poll App</h1>
+            <h1 class="home-title mb-2">Voting App</h1>
             <p class="home-subtitle">Vota los mejores disfraces</p>
         </div>
 
