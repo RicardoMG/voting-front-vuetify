@@ -1,0 +1,68 @@
+# ==============================================================================
+# 📦 Dependencias y Node
+# ==============================================================================
+node_modules/
+jspm_packages/
+web_modules/
+
+# ==============================================================================
+# 🚀 Compilación, Construcción y Salidas (Dist)
+# ==============================================================================
+dist/
+dist-ssr/
+*.local
+.nuxt/
+.output/
+.vuepress/dist
+out/
+
+# ==============================================================================
+# 🪵 Logs y Diagnósticos
+# ==============================================================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==============================================================================
+# 🔑 Variables de Entorno y Secretos (¡NUNCA subir a Git!)
+# ==============================================================================
+.env
+.env.local
+.env.*.local
+
+# Excluir archivos de configuración de desarrollo específicos de Vuetify/Vite
+!.env.example
+!.env.development
+
+# ==============================================================================
+# 🛠️ Editores de Código e IDEs (VS Code, WebStorm, etc.)
+# ==============================================================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==============================================================================
+# 🧪 Pruebas, Cobertura y Herramientas (Cypress, Vitest, Jest)
+# ==============================================================================
+coverage/
+*.lcov
+.nyc_output/
+.cypress/
+
+# ==============================================================================
+# 💻 Archivos del Sistema Operativo
+# ==============================================================================
+.DS_Store
+Thumbs.db
