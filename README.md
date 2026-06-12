@@ -77,8 +77,8 @@ This project uses Vuetify - an MIT licensed Open Source project. We are glad to 
 ### Keycloak
 
 - url: 'http://robin-mac.local:30180',
-- realm: 'poll-app',
-- clientId: 'poll-frontend',
+- realm: 'voting-app',
+- clientId: 'voting-frontend',
 
 ### Endpoint lista de usuarios
 
